@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Removed
 - Python 3.10 support (end of life). Python 3.11 or later is required.
 
+### Fixed
+- YAML merge keys (`<<:`) in config and rules files load instead of failing with a constructor error.
+
 ## [0.37.0] - 2026-10-20
 
 ### Added

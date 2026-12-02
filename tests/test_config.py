@@ -12,6 +12,7 @@ from octorules.config import (
     _parse_lint_sets,
     _resolve_deep,
     _resolve_secret,
+    _yaml_load,
     resolve_value,
     resolve_zone_ids,
     slugify,
@@ -1030,6 +1031,39 @@ class TestDuplicateYamlKeys:
         )
         with pytest.raises(ConfigError, match="Duplicate YAML key 'token'"):
             Config.from_file(config_file)
+
+    @staticmethod
+    def _load(tmp_path, text):
+        path = tmp_path / "merge.yaml"
+        path.write_text(text)
+        return _yaml_load(path)
+
+    def test_merge_key_loads(self, tmp_path):
+        data = self._load(
+            tmp_path,
+            "base: &base\n"
+            "  period: 60\n"
+            "  requests_per_period: 5\n"
+            "step:\n"
+            "  <<: *base\n"
+            "  period: 600\n",
+        )
+        assert data["step"] == {"period": 600, "requests_per_period": 5}
+        assert data["base"] == {"period": 60, "requests_per_period": 5}
+
+    def test_merge_key_list_loads(self, tmp_path):
+        data = self._load(
+            tmp_path,
+            "a: &a {x: 1, y: 1}\nb: &b {y: 2, z: 2}\nc:\n  <<: [*a, *b]\n  z: 3\n",
+        )
+        assert data["c"] == {"x": 1, "y": 1, "z": 3}
+
+    def test_duplicate_key_next_to_merge_key_raises(self, tmp_path):
+        with pytest.raises(ConfigError, match="Duplicate YAML key 'period'"):
+            self._load(
+                tmp_path,
+                "base: &base {period: 60}\nstep:\n  <<: *base\n  period: 600\n  period: 900\n",
+            )
 
 
 class TestSafetyThresholdSanity:

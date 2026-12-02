@@ -65,6 +65,9 @@ def _make_include_loader(base_path: Path, visited: set[Path]) -> type:
             # CORE001: Detect duplicate YAML keys before constructing the map.
             seen_keys: set[str] = set()
             for key_node, _value_node in node.value:
+                # A merge key (<<) has no constructor; construct_mapping merges it.
+                if key_node.tag == "tag:yaml.org,2002:merge":
+                    continue
                 key = self.construct_object(key_node, deep=False)
                 if isinstance(key, str) and key in seen_keys:
                     key_mark = key_node.start_mark
