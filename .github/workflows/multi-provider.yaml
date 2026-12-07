@@ -31,27 +31,27 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          repository: doctena-org/octorules-cloudflare
+          repository: doctena/octorules-cloudflare
           path: octorules-cloudflare
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          repository: doctena-org/octorules-aws
+          repository: doctena/octorules-aws
           path: octorules-aws
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          repository: doctena-org/octorules-azure
+          repository: doctena/octorules-azure
           path: octorules-azure
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          repository: doctena-org/octorules-google
+          repository: doctena/octorules-google
           path: octorules-google
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          repository: doctena-org/octorules-bunny
+          repository: doctena/octorules-bunny
           path: octorules-bunny
       - uses: actions/setup-python@v7
         with:
