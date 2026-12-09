@@ -201,7 +201,7 @@ def _to_sarif(ctx: LintContext) -> dict[str, Any]:
                 "tool": {
                     "driver": {
                         "name": "octorules-lint",
-                        "informationUri": "https://github.com/doctena-org/octorules",
+                        "informationUri": "https://github.com/doctena/octorules",
                         "rules": list(rules_seen.values()),
                     }
                 },

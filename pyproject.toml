@@ -40,9 +40,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/doctena-org/octorules"
-Repository = "https://github.com/doctena-org/octorules"
-Issues = "https://github.com/doctena-org/octorules/issues"
+Homepage = "https://github.com/doctena/octorules"
+Repository = "https://github.com/doctena/octorules"
+Issues = "https://github.com/doctena/octorules/issues"
 
 [project.scripts]
 octorules = "octorules.cli:main"
