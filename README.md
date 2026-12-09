@@ -45,7 +45,7 @@ preinstalled — one multi-arch (amd64/arm64) image covers any provider mix,
 including multi-provider configs:
 
 ```bash
-docker run --rm -v "$PWD:/octorules" ghcr.io/doctena-org/octorules plan --config config.yaml
+docker run --rm -v "$PWD:/octorules" ghcr.io/doctena/octorules plan --config config.yaml
 ```
 
 The entrypoint is the `octorules` CLI and the working directory is
@@ -54,12 +54,12 @@ provider credentials as environment variables:
 
 ```bash
 docker run --rm -v "$PWD:/octorules" -e CLOUDFLARE_API_TOKEN \
-  ghcr.io/doctena-org/octorules sync --doit --config config.yaml
+  ghcr.io/doctena/octorules sync --doit --config config.yaml
 ```
 
 Images are tagged `latest` and `X.Y.Z`. Core is built from the tagged source;
 providers are bundled at their latest release as of the image build —
-`docker run --rm --entrypoint pip ghcr.io/doctena-org/octorules list` shows
+`docker run --rm --entrypoint pip ghcr.io/doctena/octorules list` shows
 the exact set. The container runs as uid 1000 — for `dump` (which writes
 files), make the mounted directory writable by that uid or pass
 `--user "$(id -u):$(id -g)"`.
