@@ -4,11 +4,11 @@
 # with representative rules under rules/ to show the orchestration shape.
 # For complete, per-phase single-provider examples, see each provider package's
 # own examples/ directory:
-#   https://github.com/doctena-org/octorules-cloudflare/tree/main/examples
-#   https://github.com/doctena-org/octorules-aws/tree/main/examples
-#   https://github.com/doctena-org/octorules-azure/tree/main/examples
-#   https://github.com/doctena-org/octorules-google/tree/main/examples
-#   https://github.com/doctena-org/octorules-bunny/tree/main/examples
+#   https://github.com/doctena/octorules-cloudflare/tree/main/examples
+#   https://github.com/doctena/octorules-aws/tree/main/examples
+#   https://github.com/doctena/octorules-azure/tree/main/examples
+#   https://github.com/doctena/octorules-google/tree/main/examples
+#   https://github.com/doctena/octorules-bunny/tree/main/examples
 
 # ---------------------------------------------------------------------------
 # Secret handlers — pluggable credential backends

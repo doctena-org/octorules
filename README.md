@@ -12,11 +12,11 @@ octorules is provider-agnostic. Each provider is a separate package:
 
 | Package | Provider | Status |
 |---|---|---|
-| [octorules-cloudflare](https://github.com/doctena-org/octorules-cloudflare) | Cloudflare Rules (23 phases) | Stable |
-| [octorules-aws](https://github.com/doctena-org/octorules-aws) | AWS WAF v2 (4 phases) | Beta |
-| [octorules-google](https://github.com/doctena-org/octorules-google) | Google Cloud Armor (4 phases) | Beta |
-| [octorules-azure](https://github.com/doctena-org/octorules-azure) | Azure WAF — Front Door & App Gateway (3 phases) | Beta |
-| [octorules-bunny](https://github.com/doctena-org/octorules-bunny) | Bunny.net Shield WAF (4 phases) | Stable |
+| [octorules-cloudflare](https://github.com/doctena/octorules-cloudflare) | Cloudflare Rules (23 phases) | Stable |
+| [octorules-aws](https://github.com/doctena/octorules-aws) | AWS WAF v2 (4 phases) | Beta |
+| [octorules-google](https://github.com/doctena/octorules-google) | Google Cloud Armor (4 phases) | Beta |
+| [octorules-azure](https://github.com/doctena/octorules-azure) | Azure WAF — Front Door & App Gateway (3 phases) | Beta |
+| [octorules-bunny](https://github.com/doctena/octorules-bunny) | Bunny.net Shield WAF (4 phases) | Stable |
 
 ## Getting started
 
@@ -84,7 +84,7 @@ zones:
 
 The `env/` prefix resolves values from environment variables at runtime — keep secrets out of YAML. This is the built-in secret handler; see [Secret handlers](#secret-handlers) for pluggable backends (Vault, AWS Secrets Manager, etc.).
 
-> **Examples** — the [`examples/`](examples/) directory here contains the multi-provider orchestration config (`config.yaml`) plus representative rules under `rules/`. **Complete, per-phase single-provider examples live in each provider package's own `examples/` directory** — see [octorules-cloudflare](https://github.com/doctena-org/octorules-cloudflare/tree/main/examples), [octorules-aws](https://github.com/doctena-org/octorules-aws/tree/main/examples), [octorules-azure](https://github.com/doctena-org/octorules-azure/tree/main/examples), [octorules-google](https://github.com/doctena-org/octorules-google/tree/main/examples), and [octorules-bunny](https://github.com/doctena-org/octorules-bunny/tree/main/examples). Start there rather than writing config from scratch.
+> **Examples** — the [`examples/`](examples/) directory here contains the multi-provider orchestration config (`config.yaml`) plus representative rules under `rules/`. **Complete, per-phase single-provider examples live in each provider package's own `examples/` directory** — see [octorules-cloudflare](https://github.com/doctena/octorules-cloudflare/tree/main/examples), [octorules-aws](https://github.com/doctena/octorules-aws/tree/main/examples), [octorules-azure](https://github.com/doctena/octorules-azure/tree/main/examples), [octorules-google](https://github.com/doctena/octorules-google/tree/main/examples), and [octorules-bunny](https://github.com/doctena/octorules-bunny/tree/main/examples). Start there rather than writing config from scratch.
 
 All keys under a provider section (except `class` and `safety`) are forwarded as keyword arguments to the provider constructor — octodns-style passthrough. See each provider's documentation for available settings.
 
@@ -800,14 +800,14 @@ An extension declares the scope it plans at via the `zone_level`/`account_level`
 
 ## CI/CD integration
 
-For GitHub Actions, see [octorules-sync](https://github.com/doctena-org/octorules-sync) — a ready-made action that runs plan on PRs and sync on merge to main.
+For GitHub Actions, see [octorules-sync](https://github.com/doctena/octorules-sync) — a ready-made action that runs plan on PRs and sync on merge to main.
 
 ## Development
 
 ### Local setup
 
 ```bash
-git clone git@github.com:doctena-org/octorules.git
+git clone git@github.com:doctena/octorules.git
 cd octorules
 python -m venv .venv
 source .venv/bin/activate
